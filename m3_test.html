@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>M3 Renderer Test - Advanced</title>
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: sans-serif;
+      margin-top: 50px;
+    }
+    canvas {
+      box-shadow: 0 0 50px rgba(0, 210, 255, 0.2);
+      border-radius: 8px;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <h2>M3 Renderer - Cyberpunk / Neon Upgrade ✨</h2>
+  <canvas id="gameCanvas" width="640" height="640"></canvas>
+
+  <script type="module">
+    // Cache buster: forces the browser to load the newest version of render.js
+    const moduleUrl = './render.js?v=' + new Date().getTime();
+    
+    import(moduleUrl).then(({ render }) => {
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+
+      let mockGameState = {
+        avatarX: 1,
+        avatarY: 1,
+        direction: "RIGHT",
+        isWon: false,
+        isColliding: false
+      };
+
+      // Mock movement logic 
+      function mockLoop() {
+        if (Math.random() < 0.03 && !mockGameState.isWon) {
+          mockGameState.avatarX = Math.min(19, mockGameState.avatarX + 1);
+          
+          // Random tiny chances of collision shake
+          if (mockGameState.avatarX > 1 && mockGameState.avatarX < 18) {
+             mockGameState.isColliding = Math.random() < 0.2;
+          } else {
+             mockGameState.isColliding = false;
+          }
+          
+          // Simulate win 
+          if (mockGameState.avatarX >= 18) {
+             mockGameState.isWon = true;
+          }
+        } else {
+          // Clear collision flag quickly if we weren't moving
+          if(Math.random() < 0.5) mockGameState.isColliding = false;
+        }
+
+        render(ctx, mockGameState);
+        requestAnimationFrame(mockLoop);
+      }
+
+      mockLoop();
+    });
+  </script>
+</body>
+</html>

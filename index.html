@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game System Integration</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Game HUD -->
+    <div id="hud">
+        <div id="time-display">Time: 60s</div>
+    </div>
+
+    <!-- Camera Container -->
+    <div id="camera-container">
+        <video id="webcam" autoplay playsinline></video>
+    </div>
+
+    <div id="container">
+        <!-- Canvas for rendering -->
+        <canvas id="gameCanvas" width="640" height="640"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="overlay" class="hidden">
+            <h1 id="overlay-msg">YOU WON!</h1>
+            <button id="retry-btn">Retry</button>
+        </div>
+    </div>
+
+    <!-- Main integration entry point -->
+    <script type="module" src="main.js?v=2"></script>
+</body>
+
+</html>
